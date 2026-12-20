@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using BookStore.Data;
 using BookStore.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MongoDB.Bson;
@@ -67,6 +68,7 @@ public class BooksController : Controller
     }
 
     // GET: /Books/Create
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Create()
     {
         await LoadDropdownsAsync();
@@ -75,6 +77,7 @@ public class BooksController : Controller
 
     // POST: /Books/Create
     [HttpPost, ValidateAntiForgeryToken]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Create(Book model)
     {
         await ValidateReferencesAsync(model);
@@ -91,6 +94,7 @@ public class BooksController : Controller
     }
 
     // GET: /Books/Edit/{id}
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Edit(string id)
     {
         var book = await FindAsync(id);
@@ -102,6 +106,7 @@ public class BooksController : Controller
 
     // POST: /Books/Edit/{id}
     [HttpPost, ValidateAntiForgeryToken]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Edit(string id, Book model)
     {
         if (!ObjectId.TryParse(id, out _)) return NotFound();
@@ -122,6 +127,7 @@ public class BooksController : Controller
     }
 
     // GET: /Books/Delete/{id}
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Delete(string id)
     {
         var book = await FindAsync(id);
@@ -130,6 +136,7 @@ public class BooksController : Controller
 
     // POST: /Books/Delete/{id}
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> DeleteConfirmed(string id)
     {
         if (!ObjectId.TryParse(id, out _)) return NotFound();

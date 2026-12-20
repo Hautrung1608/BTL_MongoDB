@@ -1,4 +1,5 @@
 using BookStore.Models;
+using Microsoft.AspNetCore.Identity;
 using MongoDB.Driver;
 
 namespace BookStore.Data;
@@ -8,6 +9,32 @@ namespace BookStore.Data;
 /// </summary>
 public static class DataSeeder
 {
+    /// <summary>
+    /// Tạo unique index cho User và tạo tài khoản admin mặc định nếu chưa có admin nào.
+    /// </summary>
+    public static async Task SeedUsersAsync(MongoDbContext context, IPasswordHasher<AppUser> hasher, IConfiguration config)
+    {
+        var unique = new CreateIndexOptions { Unique = true };
+        await context.Users.Indexes.CreateManyAsync(new[]
+        {
+            new CreateIndexModel<AppUser>(Builders<AppUser>.IndexKeys.Ascending(u => u.Username), unique),
+            new CreateIndexModel<AppUser>(Builders<AppUser>.IndexKeys.Ascending(u => u.Email), unique)
+        });
+
+        if (await context.Users.CountDocumentsAsync(u => u.Role == Roles.Admin) > 0)
+            return;
+
+        var section = config.GetSection("DefaultAdmin");
+        var admin = new AppUser
+        {
+            Username = (section["Username"] ?? "admin").ToLowerInvariant(),
+            Email = (section["Email"] ?? "admin@gmail.com").ToLowerInvariant(),
+            Role = Roles.Admin
+        };
+        admin.PasswordHash = hasher.HashPassword(admin, section["Password"] ?? "admin123");
+        await context.Users.InsertOneAsync(admin);
+    }
+
     public static async Task SeedAsync(MongoDbContext context)
     {
         if (await context.Categories.CountDocumentsAsync(FilterDefinition<Category>.Empty) > 0)

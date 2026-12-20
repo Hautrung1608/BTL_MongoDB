@@ -1,5 +1,6 @@
 using BookStore.Data;
 using BookStore.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MongoDB.Bson;
 using MongoDB.Driver;
@@ -27,10 +28,12 @@ public class CategoriesController : Controller
     }
 
     // GET: /Categories/Create
+    [Authorize(Roles = Roles.Admin)]
     public IActionResult Create() => View(new Category());
 
     // POST: /Categories/Create
     [HttpPost, ValidateAntiForgeryToken]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Create(Category model)
     {
         if (!ModelState.IsValid) return View(model);
@@ -42,6 +45,7 @@ public class CategoriesController : Controller
     }
 
     // GET: /Categories/Edit/{id}
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Edit(string id)
     {
         var item = await FindAsync(id);
@@ -50,6 +54,7 @@ public class CategoriesController : Controller
 
     // POST: /Categories/Edit/{id}
     [HttpPost, ValidateAntiForgeryToken]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Edit(string id, Category model)
     {
         if (!ObjectId.TryParse(id, out _)) return NotFound();
@@ -64,6 +69,7 @@ public class CategoriesController : Controller
     }
 
     // GET: /Categories/Delete/{id}
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Delete(string id)
     {
         var item = await FindAsync(id);
@@ -75,6 +81,7 @@ public class CategoriesController : Controller
 
     // POST: /Categories/Delete/{id}
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> DeleteConfirmed(string id)
     {
         if (!ObjectId.TryParse(id, out _)) return NotFound();

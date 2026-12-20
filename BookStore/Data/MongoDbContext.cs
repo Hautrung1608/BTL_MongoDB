@@ -21,4 +21,5 @@ public class MongoDbContext
     public IMongoCollection<Category> Categories => _database.GetCollection<Category>("Category");
     public IMongoCollection<Publisher> Publishers => _database.GetCollection<Publisher>("Publisher");
     public IMongoCollection<Book> Books => _database.GetCollection<Book>("Book");
+    public IMongoCollection<AppUser> Users => _database.GetCollection<AppUser>("User");
 }

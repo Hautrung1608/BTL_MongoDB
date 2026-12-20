@@ -10,11 +10,34 @@
     <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
         <div class="container">
             <a class="navbar-brand" asp-controller="Books" asp-action="Index">📚 BookStore</a>
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" asp-controller="Books" asp-action="Index">Sách</a></li>
-                <li class="nav-item"><a class="nav-link" asp-controller="Categories" asp-action="Index">Thể loại</a></li>
-                <li class="nav-item"><a class="nav-link" asp-controller="Publishers" asp-action="Index">Nhà xuất bản</a></li>
-            </ul>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Books" asp-action="Index">Sách</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Categories" asp-action="Index">Thể loại</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Publishers" asp-action="Index">Nhà xuất bản</a></li>
+                    @if (User.IsInRole(Roles.Admin))
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="Users" asp-action="Index">Người dùng</a></li>
+                    }
+                </ul>
+                <div class="d-flex align-items-center gap-2 text-light">
+                    <span>👤 @User.Identity.Name</span>
+                    <span class="badge @(User.IsInRole(Roles.Admin) ? "bg-danger" : "bg-primary")">
+                        @(User.IsInRole(Roles.Admin) ? Roles.Admin : Roles.User)
+                    </span>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                        <button type="submit" class="btn btn-sm btn-outline-light">Đăng xuất</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Đăng nhập</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">Đăng ký</a></li>
+                </ul>
+            }
         </div>
     </nav>
 

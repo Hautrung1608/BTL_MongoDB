@@ -1,0 +1,13 @@
+[{
+	"_id": {
+		"$oid": "6b28157d8e33337bdfe724fb"
+	},
+	"username": "admin",
+	"email": "admin@gmail.com",
+	"password_hash": "AQAAAAIAAYagAAAAEMTRTC3JupgmHsYW2Fga7jDZR3kuY/gkg8LqmZyK8wQFaQhn5W3MIuwrG7dmx+Ixvw==",
+	"role": "Admin",
+	"created_at": {
+		"$date": "2026-12-20T17:50:53.129Z"
+	}
+}]
+

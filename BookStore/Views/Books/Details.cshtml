@@ -21,5 +21,8 @@
     </dl>
 </div>
 
-<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Sửa</a>
+@if (User.IsInRole(Roles.Admin))
+{
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Sửa</a>
+}
 <a asp-action="Index" class="btn btn-secondary">Quay lại</a>

@@ -18,5 +18,12 @@
 	},
 	"name": "Kinh tế",
 	"description": "Quản trị, tài chính, marketing"
+},
+{
+	"_id": {
+		"$oid": "6b2815cc8e33337bdfe724fd"
+	},
+	"name": "Test",
+	"description": "test"
 }]
 

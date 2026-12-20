@@ -2,11 +2,15 @@
 @{
     ViewData["Title"] = "Danh sách sách";
     var isSearching = !string.IsNullOrWhiteSpace(Model.Title) || Model.MinPrice.HasValue || Model.MaxPrice.HasValue;
+    var isAdmin = User.IsInRole(Roles.Admin);
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="m-0">Danh sách sách</h2>
-    <a asp-action="Create" class="btn btn-primary">+ Thêm sách</a>
+    @if (isAdmin)
+    {
+        <a asp-action="Create" class="btn btn-primary">+ Thêm sách</a>
+    }
 </div>
 
 <!-- Form tìm kiếm theo tiêu đề và khoảng giá -->
@@ -61,8 +65,11 @@
                 <td class="text-end">@row.Book.Price.ToString("N0")</td>
                 <td class="text-center">
                     <a asp-action="Details" asp-route-id="@row.Book.Id" class="btn btn-sm btn-info">Xem</a>
-                    <a asp-action="Edit" asp-route-id="@row.Book.Id" class="btn btn-sm btn-warning">Sửa</a>
-                    <a asp-action="Delete" asp-route-id="@row.Book.Id" class="btn btn-sm btn-danger">Xóa</a>
+                    @if (isAdmin)
+                    {
+                        <a asp-action="Edit" asp-route-id="@row.Book.Id" class="btn btn-sm btn-warning">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@row.Book.Id" class="btn btn-sm btn-danger">Xóa</a>
+                    }
                 </td>
             </tr>
         }

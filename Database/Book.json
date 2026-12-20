@@ -93,5 +93,37 @@
 	"price": {
 		"$numberDecimal": "210000"
 	}
+},
+{
+	"_id": {
+		"$oid": "6b2815b28e33337bdfe724fc"
+	},
+	"title": "abc",
+	"publisher_id": {
+		"$oid": "6b2744f59b1df77992db8303"
+	},
+	"category_id": {
+		"$oid": "6b2744f59b1df77992db8301"
+	},
+	"quantity": 11,
+	"price": {
+		"$numberDecimal": "110000"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b2815f08e33337bdfe724ff"
+	},
+	"title": "test",
+	"publisher_id": {
+		"$oid": "6b2815d88e33337bdfe724fe"
+	},
+	"category_id": {
+		"$oid": "6b2815cc8e33337bdfe724fd"
+	},
+	"quantity": 50,
+	"price": {
+		"$numberDecimal": "1000000"
+	}
 }]
 

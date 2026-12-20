@@ -18,5 +18,12 @@
 	},
 	"name": "NXB Giáo Dục",
 	"email": "nxbgiaoduc@gmail.com"
+},
+{
+	"_id": {
+		"$oid": "6b2815d88e33337bdfe724fe"
+	},
+	"name": "test",
+	"email": "test@gmail.com"
 }]
 
