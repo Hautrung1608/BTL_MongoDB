@@ -1,0 +1,22 @@
+[{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db8303"
+	},
+	"name": "NXB Trẻ",
+	"email": "nxbtre@gmail.com"
+},
+{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db8304"
+	},
+	"name": "NXB Kim Đồng",
+	"email": "nxbkimdong@gmail.com"
+},
+{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db8305"
+	},
+	"name": "NXB Giáo Dục",
+	"email": "nxbgiaoduc@gmail.com"
+}]
+

@@ -1,0 +1,70 @@
+@model BookListViewModel
+@{
+    ViewData["Title"] = "Danh sách sách";
+    var isSearching = !string.IsNullOrWhiteSpace(Model.Title) || Model.MinPrice.HasValue || Model.MaxPrice.HasValue;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Danh sách sách</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Thêm sách</a>
+</div>
+
+<!-- Form tìm kiếm theo tiêu đề và khoảng giá -->
+<form asp-action="Index" method="get" class="card card-body mb-3" novalidate>
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label" for="title">Tiêu đề</label>
+            <input type="text" id="title" name="title" value="@Model.Title" class="form-control" placeholder="Nhập một phần tiêu đề..." />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label" for="minPrice">Giá từ</label>
+            <input type="number" id="minPrice" name="minPrice" value="@Model.MinPrice" min="0" step="1000" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label" for="maxPrice">Giá đến</label>
+            <input type="number" id="maxPrice" name="maxPrice" value="@Model.MaxPrice" min="0" step="1000" class="form-control" />
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-success flex-fill">Tìm kiếm</button>
+            <a asp-action="Index" class="btn btn-outline-secondary flex-fill">Hiện tất cả</a>
+        </div>
+    </div>
+</form>
+
+<p class="text-muted">
+    @(isSearching ? $"Tìm thấy {Model.Books.Count} sách phù hợp." : $"Tổng cộng {Model.Books.Count} sách.")
+</p>
+
+<table class="table table-striped table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Tiêu đề</th>
+            <th>Thể loại</th>
+            <th>Nhà xuất bản</th>
+            <th class="text-end">Số lượng</th>
+            <th class="text-end">Giá (VNĐ)</th>
+            <th class="text-center" style="width: 210px">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Books.Count == 0)
+        {
+            <tr><td colspan="6" class="text-center text-muted">Không có sách nào.</td></tr>
+        }
+        @foreach (var row in Model.Books)
+        {
+            <tr>
+                <td>@row.Book.Title</td>
+                <td>@row.CategoryName</td>
+                <td>@row.PublisherName</td>
+                <td class="text-end">@row.Book.Quantity</td>
+                <td class="text-end">@row.Book.Price.ToString("N0")</td>
+                <td class="text-center">
+                    <a asp-action="Details" asp-route-id="@row.Book.Id" class="btn btn-sm btn-info">Xem</a>
+                    <a asp-action="Edit" asp-route-id="@row.Book.Id" class="btn btn-sm btn-warning">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@row.Book.Id" class="btn btn-sm btn-danger">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

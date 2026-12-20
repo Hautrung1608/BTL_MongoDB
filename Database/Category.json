@@ -1,0 +1,22 @@
+[{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db8300"
+	},
+	"name": "Công nghệ thông tin",
+	"description": "Sách lập trình, cơ sở dữ liệu, mạng máy tính"
+},
+{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db8301"
+	},
+	"name": "Văn học",
+	"description": "Tiểu thuyết, truyện ngắn, thơ"
+},
+{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db8302"
+	},
+	"name": "Kinh tế",
+	"description": "Quản trị, tài chính, marketing"
+}]
+

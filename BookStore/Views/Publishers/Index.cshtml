@@ -1,0 +1,37 @@
+@model List<Publisher>
+@{
+    ViewData["Title"] = "Nhà xuất bản";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Nhà xuất bản</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Thêm nhà xuất bản</a>
+</div>
+
+<table class="table table-striped table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Tên nhà xuất bản</th>
+            <th>Email</th>
+            <th class="text-center" style="width: 210px">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="3" class="text-center text-muted">Chưa có nhà xuất bản nào.</td></tr>
+        }
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td><a href="mailto:@p.Email">@p.Email</a></td>
+                <td class="text-center">
+                    <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-info">Xem</a>
+                    <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-warning">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-danger">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

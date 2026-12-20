@@ -1,0 +1,97 @@
+[{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db8306"
+	},
+	"title": "Lập trình C# cơ bản",
+	"publisher_id": {
+		"$oid": "6b2744f59b1df77992db8305"
+	},
+	"category_id": {
+		"$oid": "6b2744f59b1df77992db8300"
+	},
+	"quantity": 20,
+	"price": {
+		"$numberDecimal": "120000"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db8307"
+	},
+	"title": "MongoDB thực hành",
+	"publisher_id": {
+		"$oid": "6b2744f59b1df77992db8303"
+	},
+	"category_id": {
+		"$oid": "6b2744f59b1df77992db8300"
+	},
+	"quantity": 15,
+	"price": {
+		"$numberDecimal": "150000"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db8308"
+	},
+	"title": "ASP.NET Core MVC",
+	"publisher_id": {
+		"$oid": "6b2744f59b1df77992db8305"
+	},
+	"category_id": {
+		"$oid": "6b2744f59b1df77992db8300"
+	},
+	"quantity": 10,
+	"price": {
+		"$numberDecimal": "180000"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db8309"
+	},
+	"title": "Dế Mèn phiêu lưu ký",
+	"publisher_id": {
+		"$oid": "6b2744f59b1df77992db8304"
+	},
+	"category_id": {
+		"$oid": "6b2744f59b1df77992db8301"
+	},
+	"quantity": 30,
+	"price": {
+		"$numberDecimal": "60000"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db830a"
+	},
+	"title": "Mắt biếc",
+	"publisher_id": {
+		"$oid": "6b2744f59b1df77992db8303"
+	},
+	"category_id": {
+		"$oid": "6b2744f59b1df77992db8301"
+	},
+	"quantity": 25,
+	"price": {
+		"$numberDecimal": "95000"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b2744f59b1df77992db830b"
+	},
+	"title": "Nguyên lý Marketing",
+	"publisher_id": {
+		"$oid": "6b2744f59b1df77992db8303"
+	},
+	"category_id": {
+		"$oid": "6b2744f59b1df77992db8302"
+	},
+	"quantity": 8,
+	"price": {
+		"$numberDecimal": "210000"
+	}
+}]
+

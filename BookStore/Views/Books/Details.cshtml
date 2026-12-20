@@ -1,0 +1,25 @@
+@model Book
+@{
+    ViewData["Title"] = "Chi tiết sách";
+}
+
+<h2>Chi tiết sách</h2>
+<div class="card card-body mb-3" style="max-width: 720px">
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Id</dt>
+        <dd class="col-sm-8"><code>@Model.Id</code></dd>
+        <dt class="col-sm-4">Tiêu đề</dt>
+        <dd class="col-sm-8">@Model.Title</dd>
+        <dt class="col-sm-4">Thể loại</dt>
+        <dd class="col-sm-8">@(ViewBag.CategoryName ?? "(không rõ)")</dd>
+        <dt class="col-sm-4">Nhà xuất bản</dt>
+        <dd class="col-sm-8">@(ViewBag.PublisherName ?? "(không rõ)")</dd>
+        <dt class="col-sm-4">Số lượng</dt>
+        <dd class="col-sm-8">@Model.Quantity</dd>
+        <dt class="col-sm-4">Giá</dt>
+        <dd class="col-sm-8">@Model.Price.ToString("N0") VNĐ</dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Sửa</a>
+<a asp-action="Index" class="btn btn-secondary">Quay lại</a>

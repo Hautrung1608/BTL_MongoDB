@@ -1,0 +1,23 @@
+@model Publisher
+@{
+    ViewData["Title"] = "Xóa nhà xuất bản";
+    var bookCount = (long)ViewBag.BookCount;
+}
+
+<h2 class="text-danger">Xóa nhà xuất bản</h2>
+
+@if (bookCount > 0)
+{
+    <div class="alert alert-warning">
+        Nhà xuất bản <strong>@Model.Name</strong> đang có @bookCount sách. Hãy xóa hoặc chuyển các sách đó sang nhà xuất bản khác trước.
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+}
+else
+{
+    <p>Bạn có chắc muốn xóa nhà xuất bản <strong>@Model.Name</strong>?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+}

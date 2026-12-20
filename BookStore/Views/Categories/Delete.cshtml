@@ -1,0 +1,23 @@
+@model Category
+@{
+    ViewData["Title"] = "Xóa thể loại";
+    var bookCount = (long)ViewBag.BookCount;
+}
+
+<h2 class="text-danger">Xóa thể loại</h2>
+
+@if (bookCount > 0)
+{
+    <div class="alert alert-warning">
+        Thể loại <strong>@Model.Name</strong> đang có @bookCount sách. Hãy xóa hoặc chuyển các sách đó sang thể loại khác trước.
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+}
+else
+{
+    <p>Bạn có chắc muốn xóa thể loại <strong>@Model.Name</strong>?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+}
